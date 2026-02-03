@@ -103,7 +103,7 @@ TextureImporter:
         x: 63
         y: 329
         width: 54
-        height: 109
+        height: 110
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -122,7 +122,7 @@ TextureImporter:
       name: bell_stand_1
       rect:
         serializedVersion: 2
-        x: 243
+        x: 244
         y: 329
         width: 54
         height: 109
@@ -277,7 +277,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 601
-        y: 175
+        y: 174
         width: 55
         height: 105
       alignment: 0
@@ -299,7 +299,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 781
-        y: 175
+        y: 174
         width: 55
         height: 105
       alignment: 0
