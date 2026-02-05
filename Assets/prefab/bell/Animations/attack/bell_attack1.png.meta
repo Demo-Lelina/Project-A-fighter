@@ -93,11 +93,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bell_attack_0
+      name: bell_attack1_0
       rect:
         serializedVersion: 2
         x: 31
@@ -112,14 +125,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d85e957e40e65c6418c91a3dadc7babb
-      internalID: 498221042
+      spriteID: 72669741e1b62274d9e12dabf65671a9
+      internalID: 206699476
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_1
+      name: bell_attack1_1
       rect:
         serializedVersion: 2
         x: 228
@@ -134,14 +147,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 481ab540d12a41646ada693e2ddb278c
-      internalID: 1175371845
+      spriteID: 3aa9c0098ddbb8b4db517afe22fa1b25
+      internalID: 247847156
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_2
+      name: bell_attack1_2
       rect:
         serializedVersion: 2
         x: 408
@@ -156,14 +169,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ef6c460b6df0c94e80145fbff0326ea
-      internalID: 1554619767
+      spriteID: f5116f49f32bf1341a2d4176d4bdf3e0
+      internalID: 655972084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_3
+      name: bell_attack1_3
       rect:
         serializedVersion: 2
         x: 606
@@ -178,14 +191,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d096ee7d8e564040bb1bf46b4346c37
-      internalID: -571809613
+      spriteID: add9107981a47fd4e8554131677e37d0
+      internalID: -144138006
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_4
+      name: bell_attack1_4
       rect:
         serializedVersion: 2
         x: 786
@@ -200,14 +213,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4954b440d1605c141a4991c40722987e
-      internalID: -1775844124
+      spriteID: 5cf3aa4c4e9ecf34fa507610e4fdabab
+      internalID: -12449032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_5
+      name: bell_attack1_5
       rect:
         serializedVersion: 2
         x: 971
@@ -222,14 +235,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3f19ca66efcc46947b7d4db9fd3dcf6f
-      internalID: 557004901
+      spriteID: fbadf6b114886434f80098dcf59c61be
+      internalID: -681634722
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_6
+      name: bell_attack1_6
       rect:
         serializedVersion: 2
         x: 1148
@@ -244,14 +257,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5565bf60a49cfa34885396085ea1312b
-      internalID: -627037042
+      spriteID: 37b6b28b441be9f4e8b7451603a258de
+      internalID: 1141115413
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_7
+      name: bell_attack1_7
       rect:
         serializedVersion: 2
         x: 1323
@@ -266,14 +279,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: acd84a4c8b344794399edf581dadd123
-      internalID: -1701420292
+      spriteID: cbfd8737c9654534bae3b8b4081b5a2f
+      internalID: 1387707711
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_8
+      name: bell_attack1_8
       rect:
         serializedVersion: 2
         x: 1503
@@ -288,14 +301,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 12fd9925ee5a99b488f56c231d070f71
-      internalID: -1522375566
+      spriteID: 1626452121d4d7645a24b2877fde6a71
+      internalID: -35400279
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_9
+      name: bell_attack1_9
       rect:
         serializedVersion: 2
         x: 1685
@@ -310,14 +323,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3ebed68057ff6cb4bb9694564d9cbab8
-      internalID: -2087703063
+      spriteID: 882929c818cf2c641940b71d850e1bf3
+      internalID: -326273236
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_10
+      name: bell_attack1_10
       rect:
         serializedVersion: 2
         x: 1865
@@ -332,14 +345,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0551929841808e747853ed729daf40fd
-      internalID: 2129372494
+      spriteID: bdd4bf3834a45c345924604a25beb629
+      internalID: -1531178825
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bell_attack_11
+      name: bell_attack1_11
       rect:
         serializedVersion: 2
         x: 64
@@ -354,8 +367,602 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 50337550897770940a9a7ba55d5f9001
-      internalID: 117737524
+      spriteID: 2c9c73a410c3d8148a17891aa07463c2
+      internalID: 777414977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_12
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 329
+        width: 56
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1600f7c9684768d408f6796fbff772ee
+      internalID: 2111281240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_13
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 329
+        width: 56
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cd52073e1966c84d931a20692f7849e
+      internalID: -1963445089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_14
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 329
+        width: 80
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 777a3450a73acd148aaf9ba4cb5d3647
+      internalID: -1057585619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 323
+        width: 68
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2809b24245dcc1845a1185a577a3d8d3
+      internalID: 493816640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_16
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 323
+        width: 68
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ff039563a3161343bfa967103ade93e
+      internalID: 1000237676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_17
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 329
+        width: 67
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60389e67a77738e4085903b43bcfcb74
+      internalID: 1861738855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_18
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 329
+        width: 67
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc4329dc51599654e9d3e0c5a2a856ee
+      internalID: -264118272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_19
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 329
+        width: 66
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 495d6939e11128a48ac054196835f5b5
+      internalID: 1932332468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_20
+      rect:
+        serializedVersion: 2
+        x: 1688
+        y: 329
+        width: 61
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a72fa05f67d84674c8f0c3579510f245
+      internalID: -1915513407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_21
+      rect:
+        serializedVersion: 2
+        x: 1863
+        y: 329
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd6d277d9b8a8fc4c8348eb6819b0e67
+      internalID: 261429986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_22
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 175
+        width: 62
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a2b50091f5f9c947973177724cf7d58
+      internalID: 576863546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_23
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 175
+        width: 58
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b77490c5a3a4cf542ab1414a3f65b6bd
+      internalID: -880021260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_24
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 175
+        width: 58
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9abb8c5750e81b6448eed5ac5e2bb215
+      internalID: 136185249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_25
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 175
+        width: 56
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21c55116231a82c4288704938c887b85
+      internalID: 2099214842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_26
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 175
+        width: 56
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3407b22802c7cbf4d93f6f2a46410e40
+      internalID: 1054641450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_27
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 175
+        width: 56
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00c8530f94cc8f045bf7909464eb7953
+      internalID: 1592758982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_28
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 175
+        width: 126
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9178edff4bc4bb94094379ad5134b0db
+      internalID: -182482084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_29
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 163
+        width: 136
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d208db42a815e824182d2279eb6c3ec2
+      internalID: -157629040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_30
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 163
+        width: 136
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e177812e166ecc34f823156bc059e843
+      internalID: 488321832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_31
+      rect:
+        serializedVersion: 2
+        x: 1625
+        y: 159
+        width: 143
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1aa9f3c86348c64f9f9c3152ef8c0dc
+      internalID: 959965762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_32
+      rect:
+        serializedVersion: 2
+        x: 1805
+        y: 159
+        width: 143
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb06723e8477d14418a0c55a421acefb
+      internalID: 576192002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_33
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 19
+        width: 127
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6afca97a5b1ce9149a3881bb04935a95
+      internalID: 1197869054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_34
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 21
+        width: 104
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3abfd15ff55b97c4a8fae4663e8c6553
+      internalID: -1389671575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_35
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 21
+        width: 92
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94aeee85b9520ed46875ffcb5332144e
+      internalID: 1289751333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_36
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 21
+        width: 92
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7691037741f65f45b4a0d63cffe90ff
+      internalID: 379316488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_37
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 21
+        width: 95
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69638bccd5965964e8cab54861f96260
+      internalID: 1776713027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bell_attack1_40
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 21
+        width: 95
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5b85ba4e3c7f0b4bab3c13768ca1b94
+      internalID: 804283949
       vertices: []
       indices: 
       edges: []
@@ -377,53 +984,52 @@ TextureImporter:
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       bell_attack1_0: 206699476
-      bell_attack_0: 498221042
-      bell_attack_1: 1175371845
-      bell_attack_10: 2129372494
-      bell_attack_11: 117737524
-      bell_attack_12: -139034106
-      bell_attack_13: 1219059766
-      bell_attack_14: 506329525
-      bell_attack_15: -751297490
-      bell_attack_16: 2139001611
-      bell_attack_17: 1665640578
-      bell_attack_18: -1684479108
-      bell_attack_19: 2030523754
-      bell_attack_2: 1554619767
-      bell_attack_20: 1307262212
-      bell_attack_21: -1028148584
-      bell_attack_22: -596447217
-      bell_attack_23: 1318673737
-      bell_attack_24: 1522512329
-      bell_attack_25: -2046503240
-      bell_attack_26: -366758713
-      bell_attack_27: 480117363
-      bell_attack_28: 144132071
-      bell_attack_29: -973739820
-      bell_attack_3: -571809613
-      bell_attack_30: 886305792
-      bell_attack_31: -1303716540
-      bell_attack_32: -2138080949
-      bell_attack_33: -1758402174
-      bell_attack_34: 1492588788
-      bell_attack_35: 185187472
-      bell_attack_36: 764165384
-      bell_attack_37: -1403720818
-      bell_attack_38: 602607328
-      bell_attack_39: -1299293316
-      bell_attack_4: -1775844124
-      bell_attack_40: 476980870
-      bell_attack_41: 718817444
-      bell_attack_42: 2075574577
-      bell_attack_43: 1424969550
-      bell_attack_44: -950270156
-      bell_attack_45: -439823829
-      bell_attack_46: -1236859251
-      bell_attack_5: 557004901
-      bell_attack_6: -627037042
-      bell_attack_7: -1701420292
-      bell_attack_8: -1522375566
-      bell_attack_9: -2087703063
+      bell_attack1_1: 247847156
+      bell_attack1_10: -1531178825
+      bell_attack1_11: 777414977
+      bell_attack1_12: 2111281240
+      bell_attack1_13: -1963445089
+      bell_attack1_14: -1057585619
+      bell_attack1_15: 493816640
+      bell_attack1_16: 1000237676
+      bell_attack1_17: 1861738855
+      bell_attack1_18: -264118272
+      bell_attack1_19: 1932332468
+      bell_attack1_2: 655972084
+      bell_attack1_20: -1915513407
+      bell_attack1_21: 261429986
+      bell_attack1_22: 576863546
+      bell_attack1_23: -880021260
+      bell_attack1_24: 136185249
+      bell_attack1_25: 2099214842
+      bell_attack1_26: 1054641450
+      bell_attack1_27: 1592758982
+      bell_attack1_28: -182482084
+      bell_attack1_29: -157629040
+      bell_attack1_3: -144138006
+      bell_attack1_30: 488321832
+      bell_attack1_31: 959965762
+      bell_attack1_32: 576192002
+      bell_attack1_33: 1197869054
+      bell_attack1_34: -1389671575
+      bell_attack1_35: 1289751333
+      bell_attack1_36: 379316488
+      bell_attack1_37: 1776713027
+      bell_attack1_38: 1822294294
+      bell_attack1_39: -854179031
+      bell_attack1_4: -12449032
+      bell_attack1_40: 804283949
+      bell_attack1_41: 794129760
+      bell_attack1_42: 347311716
+      bell_attack1_43: 1715998158
+      bell_attack1_44: -398347721
+      bell_attack1_45: 381215884
+      bell_attack1_46: -1121202449
+      bell_attack1_5: -681634722
+      bell_attack1_6: 1141115413
+      bell_attack1_7: 1387707711
+      bell_attack1_8: -35400279
+      bell_attack1_9: -326273236
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

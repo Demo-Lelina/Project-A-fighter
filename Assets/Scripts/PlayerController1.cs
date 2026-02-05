@@ -3,24 +3,32 @@ using UnityEngine.InputSystem;
 
 public class PlayerController1 : MonoBehaviour
 {
+    [Header("Move")]
     public float moveSpeed = 5f;
+
+    [Header("Jump")]
     public float jumpForce = 10f;
-    public float fall = 0f;
     public int maxJump = 2;
     private int jumpCount = 0;
 
+    [Header("Fall")]
+    public float fallThreshold = -0.1f;
+
     [SerializeField] private Animator anim;
     private Rigidbody2D rb;
+
+    private bool isGrounded = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    void Update()
+    void LateUpdate()
     {
         float move = 0f;
 
+        // Move + Flip
         if (Keyboard.current.aKey.isPressed)
         {
             move = -1f;
@@ -33,32 +41,36 @@ public class PlayerController1 : MonoBehaviour
         }
 
         anim.SetBool("isRunning", move != 0);
-
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
 
-        // กระโดด (จำกัด 3 ครั้ง)
+        // Jump
         if (Keyboard.current.wKey.wasPressedThisFrame && jumpCount < maxJump)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             jumpCount++;
+            isGrounded = false;
+        }
 
+        // Fall (เฉพาะตอนลอย)
+        anim.SetBool("isFall", !isGrounded && rb.linearVelocity.y < fallThreshold);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // นับเฉพาะพื้นจริง ๆ
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = true;
+            jumpCount = 0;
             anim.SetBool("isFall", false);
         }
-
-        // ตรวจจับการตก
-        if (rb.linearVelocity.y < fall)
-        {
-            anim.SetBool("isFall", true);
-        }
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+
+    private void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            jumpCount = 0;              // ⭐ รีเซ็ตกระโดด
-            anim.SetBool("isFall", false);
+            isGrounded = false;
         }
     }
-
-
 }
