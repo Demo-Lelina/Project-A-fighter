@@ -8,7 +8,6 @@ public class PlayerController1 : MonoBehaviour
     public float fall = 0f;
     public int maxJump = 2;
     private int jumpCount = 0;
-    private bool isGrounded = false;
 
     [SerializeField] private Animator anim;
     private Rigidbody2D rb;
@@ -56,7 +55,6 @@ public class PlayerController1 : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            isGrounded = true;
             jumpCount = 0;              // ⭐ รีเซ็ตกระโดด
             anim.SetBool("isFall", false);
         }
