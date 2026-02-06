@@ -5,6 +5,7 @@ public class PlayerController1 : MonoBehaviour
 {
     [Header("Move")]
     public float moveSpeed = 5f;
+    public float Sizep = 3f;
 
     [Header("Jump")]
     public float jumpForce = 10f;
@@ -32,12 +33,12 @@ public class PlayerController1 : MonoBehaviour
         if (Keyboard.current.aKey.isPressed)
         {
             move = -1f;
-            transform.localScale = new Vector3(-2f, 2f, 2f);
+            transform.localScale = new Vector3(-Sizep, Sizep, Sizep);
         }
         else if (Keyboard.current.dKey.isPressed)
         {
             move = 1f;
-            transform.localScale = new Vector3(2f, 2f, 2f);
+            transform.localScale = new Vector3(Sizep, Sizep, Sizep);
         }
 
         anim.SetBool("isRunning", move != 0);

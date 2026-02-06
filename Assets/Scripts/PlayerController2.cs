@@ -1,3 +1,4 @@
+using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,7 +6,7 @@ public class PlayerController2 : MonoBehaviour
 {
     [Header("Move")]
     public float moveSpeed = 5f;
-
+    public float Sizep = 3f;
     [Header("Jump")]
     public float jumpForce = 10f;
     public int maxJump = 2;
@@ -32,12 +33,12 @@ public class PlayerController2 : MonoBehaviour
         if (Keyboard.current.leftArrowKey.isPressed)
         {
             move = -1f;
-            transform.localScale = new Vector3(-2f, 2f, 2f);
+            transform.localScale = new Vector3(-Sizep, Sizep, Sizep);
         }
         else if (Keyboard.current.rightArrowKey.isPressed)
         {
             move = 1f;
-            transform.localScale = new Vector3(2f, 2f, 2f);
+            transform.localScale = new Vector3(Sizep, Sizep, Sizep);
         }
 
         anim.SetBool("isRunning", move != 0);
