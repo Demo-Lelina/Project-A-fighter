@@ -27,15 +27,22 @@ public class PlayerComboAttack : MonoBehaviour
     {
         anim = GetComponent<Animator>();
     }
-
     void Update()
     {
+        // ===== Ultimate =====
+        if (UltimateKeyPressed() && canAcceptInput)
+        {
+            Ultimate();
+            return;
+        }
+
+        // ===== Combo Attack =====
         if (AttackKeyPressed())
         {
             if (canAcceptInput)
                 Attack();
             else
-                comboQueued = true; // กดค้าง / กดแทรกระหว่างโจมตี
+                comboQueued = true;
         }
 
         if (comboStep > 0)
@@ -58,7 +65,26 @@ public class PlayerComboAttack : MonoBehaviour
         return false;
     }
 
+    bool UltimateKeyPressed()
+    {
+        if (playerType == PlayerType.Player1)
+            return Keyboard.current.hKey.wasPressedThisFrame;
+
+        return false;
+    }
+
+    void Ultimate()
+    {
+        canAcceptInput = false;
+        comboQueued = false;
+        comboStep = 0;
+        comboTimer = 0f;
+
+        anim.SetTrigger("isUltimate");
+    }
+
     void Attack()
+
     {
         canAcceptInput = false;
         comboTimer = 0f;

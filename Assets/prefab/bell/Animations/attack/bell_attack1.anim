@@ -21,33 +21,33 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 206699476, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -404629732, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.041666668
-      value: {fileID: 247847156, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -441209260, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.083333336
-      value: {fileID: 655972084, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: 530243726, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.125
-      value: {fileID: -144138006, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: 1553713363, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.16666667
-      value: {fileID: -12449032, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -1075509741, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.20833333
-      value: {fileID: -681634722, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: 188955994, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.25
-      value: {fileID: 1141115413, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -1385453647, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.29166666
-      value: {fileID: 1387707711, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: 372243967, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.33333334
-      value: {fileID: -35400279, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: 60528448, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.375
-      value: {fileID: -326273236, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -1522677292, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.41666666
-      value: {fileID: -1531178825, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -1617684341, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.45833334
-      value: {fileID: 777414977, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: 475375763, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.5
-      value: {fileID: 2111281240, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -2124859096, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     - time: 0.5416667
-      value: {fileID: -1963445089, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+      value: {fileID: -2053866309, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -70,20 +70,20 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 206699476, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: 247847156, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: 655972084, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: -144138006, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: -12449032, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: -681634722, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: 1141115413, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: 1387707711, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: -35400279, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: -326273236, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: -1531178825, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: 777414977, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: 2111281240, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
-    - {fileID: -1963445089, guid: a85310c5ed5e2b94886e6eab379fc820, type: 3}
+    - {fileID: -404629732, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: -441209260, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: 530243726, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: 1553713363, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: -1075509741, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: 188955994, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: -1385453647, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: 372243967, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: 60528448, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: -1522677292, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: -1617684341, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: 475375763, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: -2124859096, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
+    - {fileID: -2053866309, guid: b4fed9b693d2d7d4185efcae1da41f48, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
