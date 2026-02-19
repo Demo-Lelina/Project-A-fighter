@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerComboAttack : MonoBehaviour
 {
@@ -21,23 +22,30 @@ public class PlayerComboAttack : MonoBehaviour
     private int comboStep = 0;
     private float comboTimer = 0f;
     private bool canAcceptInput = true;
+    private bool canUltimate;
     private bool comboQueued = false;
+
+    [Header("Cooldown")]
+    public float comboCooldown = 1f;
+    private bool isOnCooldown = false;
 
     void Start()
     {
+        canUltimate = false;
         anim = GetComponent<Animator>();
     }
+
     void Update()
     {
         // ===== Ultimate =====
-        if (UltimateKeyPressed() && canAcceptInput)
+        if (UltimateKeyPressed() && canUltimate)
         {
             Ultimate();
             return;
         }
 
         // ===== Combo Attack =====
-        if (AttackKeyPressed())
+        if (AttackKeyPressed() && !isOnCooldown)
         {
             if (canAcceptInput)
                 Attack();
@@ -53,7 +61,7 @@ public class PlayerComboAttack : MonoBehaviour
         }
     }
 
-    // ===== แยกปุ่มตาม Player =====
+    // ===== ปุ่ม =====
     bool AttackKeyPressed()
     {
         if (playerType == PlayerType.Player1)
@@ -75,16 +83,14 @@ public class PlayerComboAttack : MonoBehaviour
 
     void Ultimate()
     {
-        canAcceptInput = false;
         comboQueued = false;
         comboStep = 0;
         comboTimer = 0f;
-
+        canUltimate = false;
         anim.SetTrigger("isUltimate");
     }
 
     void Attack()
-
     {
         canAcceptInput = false;
         comboTimer = 0f;
@@ -98,9 +104,10 @@ public class PlayerComboAttack : MonoBehaviour
             anim.SetTrigger("isAttack3");
     }
 
-    // 🔔 Animation Event (ใส่ปลายคลิป Attack ทุกอัน)
+    // 🔔 ใส่ Animation Event ตอนจบแต่ละ Attack
     public void EndAttack()
     {
+        canUltimate = true;
         canAcceptInput = true;
 
         if (comboQueued && comboStep < maxCombo)
@@ -118,20 +125,48 @@ public class PlayerComboAttack : MonoBehaviour
     {
         comboStep = 0;
         comboTimer = 0f;
-        canAcceptInput = true;
         comboQueued = false;
+
+        StartCoroutine(ComboCooldownRoutine());
     }
+
+    IEnumerator ComboCooldownRoutine()
+    {
+        isOnCooldown = true;
+        canAcceptInput = false;
+
+        yield return new WaitForSeconds(comboCooldown);
+
+        canAcceptInput = true;
+        isOnCooldown = false;
+    }
+
+    // ===== Hitbox =====
     [Header("Hitbox")]
     public GameObject attackHitbox;
 
     public void EnableHitbox()
     {
-        attackHitbox.SetActive(true);
+        if (attackHitbox != null)
+            attackHitbox.SetActive(true);
     }
 
     public void DisableHitbox()
     {
-        attackHitbox.SetActive(false);
+        if (attackHitbox != null)
+            attackHitbox.SetActive(false);
+    }
+    [Header("Ultimate")]
+    public GameObject UlimateIbject;
+    public void EnableUltimate()
+    {
+        if (UlimateIbject != null)
+            UlimateIbject.SetActive(true);
     }
 
+    public void DisableUltimate()
+    {
+        if (UlimateIbject != null)
+            UlimateIbject.SetActive(false);
+    }
 }

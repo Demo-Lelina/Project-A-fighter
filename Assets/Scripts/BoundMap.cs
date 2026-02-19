@@ -6,6 +6,9 @@ public class BoundMap : MonoBehaviour
     public PlayerController1 P1;
     public PlayerController2 P2;
 
+    private SmashDamageSystem dmgP1;
+    private SmashDamageSystem dmgP2;
+
     public float deathY = -15f;
     public float respawnY = 15f;
     private float reDelay = 0.5f;
@@ -18,11 +21,16 @@ public class BoundMap : MonoBehaviour
 
     void Start()
     {
-    if (P1 == null)
-        P1 = FindFirstObjectByType<PlayerController1>();
+        if (P1 == null)
+            P1 = FindFirstObjectByType<PlayerController1>();
 
-    if (P2 == null)
-        P2 = FindFirstObjectByType<PlayerController2>();
+        if (P2 == null)
+            P2 = FindFirstObjectByType<PlayerController2>();
+
+        // 🔥 ดึง SmashDamageSystem
+        dmgP1 = P1.GetComponent<SmashDamageSystem>();
+        dmgP2 = P2.GetComponent<SmashDamageSystem>();
+
         rebirthP1 = P1.transform.position.x;
         rebirthP2 = P2.transform.position.x;
     }
@@ -52,6 +60,10 @@ public class BoundMap : MonoBehaviour
             P1.transform.position.z
         );
 
+        // ✅ รีเซ็ตดาเมจ
+        if (dmgP1 != null)
+            dmgP1.damagePercent = 0f;
+
         p1Respawning = false;
     }
 
@@ -66,6 +78,10 @@ public class BoundMap : MonoBehaviour
             respawnY,
             P2.transform.position.z
         );
+
+        // ✅ รีเซ็ตดาเมจ
+        if (dmgP2 != null)
+            dmgP2.damagePercent = 0f;
 
         p2Respawning = false;
     }
