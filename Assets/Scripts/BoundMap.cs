@@ -6,8 +6,8 @@ public class BoundMap : MonoBehaviour
     public PlayerController1 P1;
     public PlayerController2 P2;
 
-    public float deathY = -10f;
-    public float respawnY = 10f;
+    public float deathY = -15f;
+    public float respawnY = 15f;
     private float reDelay = 0.5f;
 
     float rebirthP1;
@@ -18,6 +18,11 @@ public class BoundMap : MonoBehaviour
 
     void Start()
     {
+    if (P1 == null)
+        P1 = FindFirstObjectByType<PlayerController1>();
+
+    if (P2 == null)
+        P2 = FindFirstObjectByType<PlayerController2>();
         rebirthP1 = P1.transform.position.x;
         rebirthP2 = P2.transform.position.x;
     }

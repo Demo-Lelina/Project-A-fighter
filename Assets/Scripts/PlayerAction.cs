@@ -121,4 +121,17 @@ public class PlayerComboAttack : MonoBehaviour
         canAcceptInput = true;
         comboQueued = false;
     }
+    [Header("Hitbox")]
+    public GameObject attackHitbox;
+
+    public void EnableHitbox()
+    {
+        attackHitbox.SetActive(true);
+    }
+
+    public void DisableHitbox()
+    {
+        attackHitbox.SetActive(false);
+    }
+
 }

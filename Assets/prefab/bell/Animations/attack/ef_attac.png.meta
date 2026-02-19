@@ -1,0 +1,907 @@
+fileFormatVersion: 2
+guid: df83de62d32330c4ba2b5f42aa7a1285
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ef_attac_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 953
+        width: 77
+        height: 52
+      alignment: 9
+      pivot: {x: 0.8638889, y: 0.56298125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e120a927c07935a45b275dac1bea4bad
+      internalID: 2082018426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_1
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 925
+        width: 60
+        height: 79
+      alignment: 9
+      pivot: {x: 0.43328705, y: 0.9007383}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aec2eedeaec98e4bb9e2cf82d7ce09c
+      internalID: 609828461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_2
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 925
+        width: 60
+        height: 79
+      alignment: 9
+      pivot: {x: 0.28743643, y: 0.87669665}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f34ee7ec9b3235469763b0467387874
+      internalID: -775632758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_3
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 943
+        width: 59
+        height: 70
+      alignment: 9
+      pivot: {x: 0.19119108, y: 0.86439645}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 312953491fe0a5149a2e1862f96c09c8
+      internalID: 436325156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_4
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 943
+        width: 59
+        height: 70
+      alignment: 9
+      pivot: {x: 0.33530232, y: 0.79498816}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52e43bb9477ebd74aa61b5073d0bb561
+      internalID: -972844628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_5
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 795
+        width: 88
+        height: 90
+      alignment: 9
+      pivot: {x: -0.23155221, y: -0.019600423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89d712e0a9d6036498a7d6c05955685a
+      internalID: 838153090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_6
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 829
+        width: 41
+        height: 85
+      alignment: 9
+      pivot: {x: -0.25545445, y: -0.00015007467}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0933caddf490d2e42af34e231730bb68
+      internalID: 382795020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_9
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 852
+        width: 53
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5f7923c37dda3349869de24d082ba1f
+      internalID: 1309593045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_14
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 713
+        width: 10
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dd902509327c0b49a1e748643849815
+      internalID: 1885776734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_15
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 619
+        width: 60
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a2fcddf873f84a4a97b40a1b8f6ffd8
+      internalID: 393286012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_16
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 619
+        width: 60
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 438955cc9b0b76f4f9c5284fe4dc9df7
+      internalID: 406936416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_17
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 661
+        width: 66
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 470c0567175db3349b4dcf3c2ab804dc
+      internalID: -1251960278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_18
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 618
+        width: 86
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cfcf3d5d9f5d1240b66095372b5ebd3
+      internalID: 1743170877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_19
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 513
+        width: 87
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e3d70e652599a4469b526e83809ad99
+      internalID: -1272288987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_20
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 511
+        width: 68
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d3fa16bf21c2e34882d001239395fa3
+      internalID: -1940003692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_27
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 464
+        width: 86
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bd7f0af0976f45418fda7ffb39a5fb1
+      internalID: -330077817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_28
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 336
+        width: 140
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 736ed1136efe3804bb54451fc68412e2
+      internalID: -790255578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_29
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 317
+        width: 138
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd3601b48766dfe409355bdbb3eeca05
+      internalID: -834228737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_30
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 317
+        width: 138
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aed58588ff26a348b892650c979bd5b
+      internalID: 302431846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_31
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 160
+        width: 146
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c599a14d0497c7245bc4b595bb09e4e3
+      internalID: 1306118286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_32
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 160
+        width: 146
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 234d7833a44520246b37aa96644b0edc
+      internalID: 2128220088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_33
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 162
+        width: 173
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 761d9c710ab462045bfffd4aa0d9b4bd
+      internalID: 1924132456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_34
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 179
+        width: 104
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62b96038327b39649b23311423f22f1f
+      internalID: 1499858466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_35
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 219
+        width: 91
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db813934abf4fa244b643aa0d5dd9643
+      internalID: -1034940662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_36
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 65
+        width: 91
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fffcc544db506446b7209f86198361c
+      internalID: 1534588178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_37
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 62
+        width: 96
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7e7e023d775f054490fda120132bc84
+      internalID: 1002102570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_40
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 63
+        width: 106
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8101c859e46edec4b82cfe6865a3db54
+      internalID: 183656999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_7
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 847
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5045582, y: 0.4898862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a45e90980445c54493c564fe7658f39
+      internalID: -1325324785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_8
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 844
+        width: 68
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9789c1ba4d466c54095f3e4cb130c116
+      internalID: 182021202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_10
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 552
+        width: 33
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c267efcc6c23ddb49b0e218d29607110
+      internalID: 828445450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_11
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 555
+        width: 36
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a0e1022b75d4d4c9340d57f0434e07
+      internalID: -774919921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_12
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 401
+        width: 32
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0e3d7f6f30c4f44eb096dc65ab96e00
+      internalID: -1402833415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ef_attac_13
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 397
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f53fa1d78d89bb45a91b4ea2ddc4bde
+      internalID: 562446347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f68c06c94591051449de0180df730ff6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":900.0,"y":1078.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      ef_attac_0: 2082018426
+      ef_attac_1: 609828461
+      ef_attac_10: 828445450
+      ef_attac_11: -774919921
+      ef_attac_12: -1402833415
+      ef_attac_13: 562446347
+      ef_attac_14: 1885776734
+      ef_attac_15: 393286012
+      ef_attac_16: 406936416
+      ef_attac_17: -1251960278
+      ef_attac_18: 1743170877
+      ef_attac_19: -1272288987
+      ef_attac_2: -775632758
+      ef_attac_20: -1940003692
+      ef_attac_21: -1141819418
+      ef_attac_22: 232795047
+      ef_attac_23: -1240452771
+      ef_attac_24: 942389159
+      ef_attac_25: 902300935
+      ef_attac_26: 2003740082
+      ef_attac_27: -330077817
+      ef_attac_28: -790255578
+      ef_attac_29: -834228737
+      ef_attac_3: 436325156
+      ef_attac_30: 302431846
+      ef_attac_31: 1306118286
+      ef_attac_32: 2128220088
+      ef_attac_33: 1924132456
+      ef_attac_34: 1499858466
+      ef_attac_35: -1034940662
+      ef_attac_36: 1534588178
+      ef_attac_37: 1002102570
+      ef_attac_38: -65583858
+      ef_attac_39: -737440945
+      ef_attac_4: -972844628
+      ef_attac_40: 183656999
+      ef_attac_41: 551215556
+      ef_attac_42: 30470149
+      ef_attac_43: -1450055041
+      ef_attac_44: -1828510854
+      ef_attac_45: -1679440090
+      ef_attac_46: 716984440
+      ef_attac_47: -1633893894
+      ef_attac_48: 1569176533
+      ef_attac_5: 838153090
+      ef_attac_6: 382795020
+      ef_attac_7: -1325324785
+      ef_attac_8: 182021202
+      ef_attac_9: 1309593045
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

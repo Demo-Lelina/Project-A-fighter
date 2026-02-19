@@ -20,16 +20,18 @@ public class PlayerController1 : MonoBehaviour
 
     private bool isGrounded = false;
 
+    [HideInInspector] public bool isKnockback = false;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    void LateUpdate()
+        void LateUpdate()
     {
+        if (isKnockback) return;
+
         float move = 0f;
 
-        // Move + Flip
         if (Keyboard.current.aKey.isPressed)
         {
             move = -1f;
@@ -44,7 +46,6 @@ public class PlayerController1 : MonoBehaviour
         anim.SetBool("isRunning", move != 0);
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
 
-        // Jump
         if (Keyboard.current.wKey.wasPressedThisFrame && jumpCount < maxJump)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
@@ -52,7 +53,6 @@ public class PlayerController1 : MonoBehaviour
             isGrounded = false;
         }
 
-        // Fall (เฉพาะตอนลอย)
         anim.SetBool("isFall", !isGrounded && rb.linearVelocity.y < fallThreshold);
     }
 

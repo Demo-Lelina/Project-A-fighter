@@ -1,4 +1,3 @@
-using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +6,7 @@ public class PlayerController2 : MonoBehaviour
     [Header("Move")]
     public float moveSpeed = 5f;
     public float Sizep = 3f;
+
     [Header("Jump")]
     public float jumpForce = 10f;
     public int maxJump = 2;
@@ -20,6 +20,8 @@ public class PlayerController2 : MonoBehaviour
 
     private bool isGrounded = false;
 
+    [HideInInspector] public bool isKnockback = false;   // ⭐ สำคัญมาก
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -27,9 +29,10 @@ public class PlayerController2 : MonoBehaviour
 
     void LateUpdate()
     {
+        if (isKnockback) return;
+
         float move = 0f;
 
-        // Move + Flip
         if (Keyboard.current.leftArrowKey.isPressed)
         {
             move = -1f;
@@ -44,7 +47,6 @@ public class PlayerController2 : MonoBehaviour
         anim.SetBool("isRunning", move != 0);
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
 
-        // Jump
         if (Keyboard.current.upArrowKey.wasPressedThisFrame && jumpCount < maxJump)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
@@ -52,13 +54,11 @@ public class PlayerController2 : MonoBehaviour
             isGrounded = false;
         }
 
-        // Fall (เฉพาะตอนลอย)
         anim.SetBool("isFall", !isGrounded && rb.linearVelocity.y < fallThreshold);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // นับเฉพาะพื้นจริง ๆ
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
