@@ -14,16 +14,17 @@ public class PlayerComboAttack : MonoBehaviour
     public PlayerType playerType;
 
     private Animator anim;
-
     [Header("Combo")]
     public float comboWindow = 0.6f;
     public int maxCombo = 3;
+    private AttackHitbox attack;
 
     private int comboStep = 0;
     private float comboTimer = 0f;
     private bool canAcceptInput = true;
     private bool canUltimate;
     private bool comboQueued = false;
+    [SerializeField] private AttackHitbox Hitbox;
 
     [Header("Cooldown")]
     public float comboCooldown = 1f;
@@ -31,6 +32,7 @@ public class PlayerComboAttack : MonoBehaviour
 
     void Start()
     {
+        attack = GetComponent<AttackHitbox>();
         canUltimate = false;
         anim = GetComponent<Animator>();
     }
@@ -100,13 +102,17 @@ public class PlayerComboAttack : MonoBehaviour
             anim.SetTrigger("isAttack1");
         else if (comboStep == 2)
             anim.SetTrigger("isAttack2");
-        else if (comboStep == 3)
+        else if (comboStep == 3) { 
+            Hitbox.damage += 10f;
             anim.SetTrigger("isAttack3");
+            Hitbox.ResetDamage();
+        }
     }
 
     // 🔔 ใส่ Animation Event ตอนจบแต่ละ Attack
     public void EndAttack()
     {
+
         canUltimate = true;
         canAcceptInput = true;
 

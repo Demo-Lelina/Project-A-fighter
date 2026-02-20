@@ -16,9 +16,8 @@ public class PlayerController1 : MonoBehaviour
     public float fallThreshold = -0.1f;
 
     [SerializeField] private Animator anim;
+    [SerializeField] private SmashDamageSystem HitTake;
     private Rigidbody2D rb;
-
-    private bool isGrounded = false;
 
     [HideInInspector] public bool isKnockback = false;
     void Start()

@@ -327,9 +327,10 @@ MonoBehaviour:
   playerType: 1
   comboWindow: 0.6
   maxCombo: 3
+  Hitbox: {fileID: 0}
   comboCooldown: 0.8
   attackHitbox: {fileID: 960211811}
-  UlimateIbject: {fileID: 0}
+  UlimateIbject: {fileID: 960211811}
 --- !u!114 &290412141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1410,6 +1411,7 @@ MonoBehaviour:
   playerType: 0
   comboWindow: 0.6
   maxCombo: 3
+  Hitbox: {fileID: 1126341756}
   comboCooldown: 0.8
   attackHitbox: {fileID: 1126341754}
   UlimateIbject: {fileID: 0}

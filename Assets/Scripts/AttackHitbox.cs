@@ -3,10 +3,17 @@ using System.Collections.Generic;
 
 public class AttackHitbox : MonoBehaviour
 {
-    public float damage = 100f;
+    public float damage = 5f;
     public PlayerComboAttack owner;
 
     private HashSet<GameObject> hitTargets = new HashSet<GameObject>();
+
+    public float CurrentDamage { get; private set; }
+
+    void Awake()
+    {
+        CurrentDamage = damage;
+    }
 
     private void OnEnable()
     {
@@ -29,5 +36,9 @@ public class AttackHitbox : MonoBehaviour
             Vector2 dir = other.transform.position - owner.transform.position;
             target.TakeHit(damage, dir);
         }
+    }
+    public void ResetDamage()
+    {
+        CurrentDamage = damage;
     }
 }
