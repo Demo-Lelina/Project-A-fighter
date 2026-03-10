@@ -13,17 +13,21 @@ public class PlayerComboAttack : MonoBehaviour
     [Header("Player")]
     public PlayerType playerType;
 
-    private Animator anim;
+    [Header("Character Data")]
+    public CharacterData characterData;
+
+    [SerializeField] private Animator anim;
+
     [Header("Combo")]
     public float comboWindow = 0.6f;
     public int maxCombo = 3;
-    private AttackHitbox attack;
 
     private int comboStep = 0;
     private float comboTimer = 0f;
     private bool canAcceptInput = true;
     private bool canUltimate;
     private bool comboQueued = false;
+
     [SerializeField] private AttackHitbox Hitbox;
 
     [Header("Cooldown")]
@@ -32,7 +36,6 @@ public class PlayerComboAttack : MonoBehaviour
 
     void Start()
     {
-        attack = GetComponent<AttackHitbox>();
         canUltimate = false;
         anim = GetComponent<Animator>();
     }
@@ -43,6 +46,13 @@ public class PlayerComboAttack : MonoBehaviour
         if (UltimateKeyPressed() && canUltimate)
         {
             Ultimate();
+            return;
+        }
+
+        // ===== Heavy Attack =====
+        if (HeavyAttackKeyPressed() && !isOnCooldown)
+        {
+            HeavyAttack();
             return;
         }
 
@@ -58,12 +68,14 @@ public class PlayerComboAttack : MonoBehaviour
         if (comboStep > 0)
         {
             comboTimer += Time.deltaTime;
+
             if (comboTimer > comboWindow)
                 ResetCombo();
         }
     }
 
     // ===== ปุ่ม =====
+
     bool AttackKeyPressed()
     {
         if (playerType == PlayerType.Player1)
@@ -71,6 +83,19 @@ public class PlayerComboAttack : MonoBehaviour
 
         if (playerType == PlayerType.Player2)
             return Keyboard.current.numpad1Key.wasPressedThisFrame;
+
+        return false;
+    }
+
+    bool HeavyAttackKeyPressed()
+    {
+        if (playerType == PlayerType.Player1)
+            return Keyboard.current.sKey.isPressed &&
+                   Keyboard.current.fKey.wasPressedThisFrame;
+
+        if (playerType == PlayerType.Player2)
+            return Keyboard.current.downArrowKey.isPressed &&
+                   Keyboard.current.numpad1Key.wasPressedThisFrame;
 
         return false;
     }
@@ -83,35 +108,69 @@ public class PlayerComboAttack : MonoBehaviour
         return false;
     }
 
+    // ===== Ultimate =====
+
     void Ultimate()
     {
         comboQueued = false;
         comboStep = 0;
         comboTimer = 0f;
         canUltimate = false;
+
         anim.SetTrigger("isUltimate");
     }
 
+    // ===== Combo Attack =====
+
     void Attack()
     {
+        if (characterData == null) return;
+
         canAcceptInput = false;
         comboTimer = 0f;
         comboStep++;
 
+        Hitbox.ResetDamage();
+        Hitbox.isHeavyAttack = false;
+
         if (comboStep == 1)
+        {
+            Hitbox.damage = characterData.combo1Damage;
             anim.SetTrigger("isAttack1");
+        }
         else if (comboStep == 2)
+        {
+            Hitbox.damage = characterData.combo2Damage;
             anim.SetTrigger("isAttack2");
-        else if (comboStep == 3) { 
-            Hitbox.damage += 10f;
+        }
+        else if (comboStep == 3)
+        {
+            Hitbox.damage = characterData.combo3Damage;
             anim.SetTrigger("isAttack3");
-            Hitbox.ResetDamage();
         }
     }
 
-    // 🔔 ใส่ Animation Event ตอนจบแต่ละ Attack
+    // ===== Heavy Attack =====
+
+    void HeavyAttack()
+    {
+        if (characterData == null) return;
+
+        canAcceptInput = false;
+
+        Hitbox.ResetDamage();
+        Hitbox.damage = characterData.heavyDamage;
+        Hitbox.isHeavyAttack = true;
+
+        anim.SetTrigger("isHeavyAttack");
+    }
+
+    // ===== End Attack (Animation Event) =====
+
     public void EndAttack()
     {
+        Hitbox.isHeavyAttack = false;
+        Hitbox.ResetDamage();
 
         canUltimate = true;
         canAcceptInput = true;
@@ -127,11 +186,15 @@ public class PlayerComboAttack : MonoBehaviour
         }
     }
 
+    // ===== Reset Combo =====
+
     void ResetCombo()
     {
         comboStep = 0;
         comboTimer = 0f;
         comboQueued = false;
+
+        Hitbox.ResetDamage();
 
         StartCoroutine(ComboCooldownRoutine());
     }
@@ -148,6 +211,7 @@ public class PlayerComboAttack : MonoBehaviour
     }
 
     // ===== Hitbox =====
+
     [Header("Hitbox")]
     public GameObject attackHitbox;
 
@@ -162,17 +226,21 @@ public class PlayerComboAttack : MonoBehaviour
         if (attackHitbox != null)
             attackHitbox.SetActive(false);
     }
+
+    // ===== Ultimate =====
+
     [Header("Ultimate")]
-    public GameObject UlimateIbject;
+    public GameObject UlimateObject;
+
     public void EnableUltimate()
     {
-        if (UlimateIbject != null)
-            UlimateIbject.SetActive(true);
+        if (UlimateObject != null)
+            UlimateObject.SetActive(true);
     }
 
     public void DisableUltimate()
     {
-        if (UlimateIbject != null)
-            UlimateIbject.SetActive(false);
+        if (UlimateObject != null)
+            UlimateObject.SetActive(false);
     }
 }

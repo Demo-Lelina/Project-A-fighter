@@ -5,7 +5,7 @@ public class PlayerController2 : MonoBehaviour
 {
     [Header("Move")]
     public float moveSpeed = 5f;
-    public float Sizep = 3f;
+    public float Sizep = 2.5f;
 
     [Header("Jump")]
     public float jumpForce = 10f;
@@ -21,7 +21,10 @@ public class PlayerController2 : MonoBehaviour
 
     private bool isGrounded = false;
 
-    [HideInInspector] public bool isKnockback = false;   // ⭐ สำคัญมาก
+    [HideInInspector] public bool isBlocking = false;  // ⭐ เพิ่ม
+    [HideInInspector] public bool isKnockback = false;
+    [HideInInspector] public bool blockBroken = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -43,6 +46,20 @@ public class PlayerController2 : MonoBehaviour
             move = 1f;
             transform.localScale = new Vector3(Sizep, Sizep, Sizep);
         }
+
+        // BLOCK
+        if (Keyboard.current.numpad2Key.isPressed && !blockBroken)
+        {            
+            isBlocking = true;
+        }
+        else
+        {
+            isBlocking = false;
+        }
+
+        anim.SetBool("isBlock", isBlocking);
+        if (isBlocking)
+        move = 0f;
 
         anim.SetBool("isRunning", move != 0);
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
