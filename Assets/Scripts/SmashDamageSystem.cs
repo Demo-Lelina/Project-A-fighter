@@ -17,8 +17,10 @@ public class SmashDamageSystem : MonoBehaviour
     private Rigidbody2D rb;
     private Animator anim;
 
-    private PlayerController1 controller1;
-    private PlayerController2 controller2;
+    private PlayerControllerBell1 controller1;
+    private PlayerControllerBell2 controller2;
+    private PlayerControllerWave1 controllerWave1;
+    private PlayerControllerWave2 controllerWave2;
 
     private bool isInvincible = false;
 
@@ -27,8 +29,10 @@ public class SmashDamageSystem : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
 
-        controller1 = GetComponent<PlayerController1>();
-        controller2 = GetComponent<PlayerController2>();
+        controller1 = GetComponent<PlayerControllerBell1>();
+        controller2 = GetComponent<PlayerControllerBell2>();
+        controllerWave1 = GetComponent<PlayerControllerWave1>();
+        controllerWave2 = GetComponent<PlayerControllerWave2>();
     }
 
     public void TakeHit(float damage, Vector2 hitDirection, bool heavyAttack)
@@ -37,7 +41,9 @@ public class SmashDamageSystem : MonoBehaviour
 
         bool blocking =
             (controller1 != null && controller1.isBlocking) ||
-            (controller2 != null && controller2.isBlocking);
+            (controller2 != null && controller2.isBlocking) ||
+            (controllerWave1 != null && controllerWave1.isBlocking) ||
+            (controllerWave2 != null && controllerWave2.isBlocking);
 
         if (blocking && !heavyAttack)
             return;
@@ -76,6 +82,8 @@ public class SmashDamageSystem : MonoBehaviour
 
         if (controller1 != null) controller1.isKnockback = true;
         if (controller2 != null) controller2.isKnockback = true;
+        if (controllerWave1 != null) controllerWave1.isKnockback = true;
+        if (controllerWave2 != null) controllerWave2.isKnockback = true;
 
         rb.linearVelocity = Vector2.zero;
         rb.AddForce(launchVelocity, ForceMode2D.Impulse);
@@ -90,6 +98,8 @@ public class SmashDamageSystem : MonoBehaviour
     {
         if (controller1 != null) controller1.blockBroken = true;
         if (controller2 != null) controller2.blockBroken = true;
+        if (controllerWave1 != null) controllerWave1.blockBroken = true;
+        if (controllerWave2 != null) controllerWave2.blockBroken = true;
 
         anim.SetTrigger("isBlockBreak");
 
@@ -97,12 +107,16 @@ public class SmashDamageSystem : MonoBehaviour
 
         if (controller1 != null) controller1.blockBroken = false;
         if (controller2 != null) controller2.blockBroken = false;
+        if (controllerWave1 != null) controllerWave1.blockBroken = false;
+        if (controllerWave2 != null) controllerWave2.blockBroken = false;
     }
 
     void EndKnockback()
     {
         if (controller1 != null) controller1.isKnockback = false;
         if (controller2 != null) controller2.isKnockback = false;
+        if (controllerWave1 != null) controllerWave1.isKnockback = false;
+        if (controllerWave2 != null) controllerWave2.isKnockback = false;
     }
 
     void ResetInvincible()

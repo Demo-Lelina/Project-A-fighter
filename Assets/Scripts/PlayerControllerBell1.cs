@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController1 : MonoBehaviour
+public class PlayerControllerBell1 : MonoBehaviour
 {
     [Header("Move")]
     public float moveSpeed = 5f;
@@ -19,6 +19,8 @@ public class PlayerController1 : MonoBehaviour
     [SerializeField] private SmashDamageSystem HitTake;
     private Rigidbody2D rb;
 
+    private PlayerActionBell playerAction;
+
     private bool isGrounded = false;
 
     [HideInInspector] public bool isBlocking = false;  // ⭐ เพิ่ม
@@ -28,6 +30,7 @@ public class PlayerController1 : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        playerAction = GetComponent<PlayerActionBell>();
     }
 
     void LateUpdate()
@@ -36,16 +39,21 @@ public class PlayerController1 : MonoBehaviour
 
         float move = 0f;
 
-        if (Keyboard.current.aKey.isPressed)
+        if (playerAction.canRotate)
         {
-            move = -1f;
-            transform.localScale = new Vector3(-Sizep, Sizep, Sizep);
+            if (Keyboard.current.aKey.isPressed)
+            {
+                move = -1f;
+                transform.localScale = new Vector3(-Sizep, Sizep, Sizep);
+            }
+            else if (Keyboard.current.dKey.isPressed)
+            {
+                move = 1f;
+                transform.localScale = new Vector3(Sizep, Sizep, Sizep);
+            }
         }
-        else if (Keyboard.current.dKey.isPressed)
-        {
-            move = 1f;
-            transform.localScale = new Vector3(Sizep, Sizep, Sizep);
-        }
+
+        if (!playerAction.canMove) move = 0f;
 
         // BLOCK
         if (Keyboard.current.gKey.isPressed && !blockBroken)

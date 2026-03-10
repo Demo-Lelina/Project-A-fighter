@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public class PlayerComboAttack : MonoBehaviour
+public class PlayerActionBell : MonoBehaviour
 {
     public enum PlayerType
     {
@@ -29,6 +29,10 @@ public class PlayerComboAttack : MonoBehaviour
     private bool comboQueued = false;
 
     [SerializeField] private AttackHitbox Hitbox;
+
+    [Header("Movement Control")]
+    public bool canMove = true;
+    public bool canRotate = true;
 
     [Header("Cooldown")]
     public float comboCooldown = 1f;
@@ -156,11 +160,12 @@ public class PlayerComboAttack : MonoBehaviour
     {
         if (characterData == null) return;
 
-        canAcceptInput = false;
-
         Hitbox.ResetDamage();
         Hitbox.damage = characterData.heavyDamage;
         Hitbox.isHeavyAttack = true;
+
+        canMove = false;
+        canRotate = false;
 
         anim.SetTrigger("isHeavyAttack");
     }
@@ -174,6 +179,9 @@ public class PlayerComboAttack : MonoBehaviour
 
         canUltimate = true;
         canAcceptInput = true;
+
+        canMove = true;
+        canRotate = true;
 
         if (comboQueued && comboStep < maxCombo)
         {
