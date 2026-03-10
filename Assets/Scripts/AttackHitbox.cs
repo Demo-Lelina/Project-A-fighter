@@ -4,6 +4,8 @@ using System.Collections.Generic;
 public class AttackHitbox : MonoBehaviour
 {
     public float damage = 5f;
+    public bool isHeavyAttack = false;
+
     public PlayerComboAttack owner;
 
     private HashSet<GameObject> hitTargets = new HashSet<GameObject>();
@@ -18,27 +20,34 @@ public class AttackHitbox : MonoBehaviour
     private void OnEnable()
     {
         hitTargets.Clear();
+        CurrentDamage = damage;
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    public void ResetDamage()
     {
+        CurrentDamage = damage;
+        isHeavyAttack = false;
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (owner == null) return;
+
         if (other.gameObject == owner.gameObject)
             return;
 
         if (hitTargets.Contains(other.gameObject))
             return;
 
-        hitTargets.Add(other.gameObject);
-
         SmashDamageSystem target = other.GetComponent<SmashDamageSystem>();
+
         if (target != null)
         {
+            hitTargets.Add(other.gameObject);
+
             Vector2 dir = other.transform.position - owner.transform.position;
-            target.TakeHit(damage, dir);
+
+            target.TakeHit(CurrentDamage, dir, isHeavyAttack);
         }
-    }
-    public void ResetDamage()
-    {
-        CurrentDamage = damage;
     }
 }

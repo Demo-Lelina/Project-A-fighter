@@ -27,7 +27,6 @@ public class BoundMap : MonoBehaviour
         if (P2 == null)
             P2 = FindFirstObjectByType<PlayerController2>();
 
-        // 🔥 ดึง SmashDamageSystem
         dmgP1 = P1.GetComponent<SmashDamageSystem>();
         dmgP2 = P2.GetComponent<SmashDamageSystem>();
 
@@ -60,9 +59,8 @@ public class BoundMap : MonoBehaviour
             P1.transform.position.z
         );
 
-        // ✅ รีเซ็ตดาเมจ
         if (dmgP1 != null)
-            dmgP1.damagePercent = 0f;
+            dmgP1.ResetDamage();
 
         p1Respawning = false;
     }
@@ -79,9 +77,8 @@ public class BoundMap : MonoBehaviour
             P2.transform.position.z
         );
 
-        // ✅ รีเซ็ตดาเมจ
         if (dmgP2 != null)
-            dmgP2.damagePercent = 0f;
+            dmgP2.ResetDamage();
 
         p2Respawning = false;
     }

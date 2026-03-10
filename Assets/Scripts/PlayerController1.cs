@@ -5,7 +5,7 @@ public class PlayerController1 : MonoBehaviour
 {
     [Header("Move")]
     public float moveSpeed = 5f;
-    public float Sizep = 3f;
+    public float Sizep = 2.5f;
 
     [Header("Jump")]
     public float jumpForce = 10f;
@@ -19,13 +19,18 @@ public class PlayerController1 : MonoBehaviour
     [SerializeField] private SmashDamageSystem HitTake;
     private Rigidbody2D rb;
 
+    private bool isGrounded = false;
+
+    [HideInInspector] public bool isBlocking = false;  // ⭐ เพิ่ม
     [HideInInspector] public bool isKnockback = false;
+    [HideInInspector] public bool blockBroken = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-        void LateUpdate()
+    void LateUpdate()
     {
         if (isKnockback) return;
 
@@ -42,6 +47,20 @@ public class PlayerController1 : MonoBehaviour
             transform.localScale = new Vector3(Sizep, Sizep, Sizep);
         }
 
+        // BLOCK
+        if (Keyboard.current.gKey.isPressed && !blockBroken)
+        {            
+            isBlocking = true;
+        }
+        else
+        {
+            isBlocking = false;
+        }
+
+        anim.SetBool("isBlock", isBlocking);
+        if (isBlocking)
+        move = 0f;
+
         anim.SetBool("isRunning", move != 0);
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
 
@@ -57,7 +76,6 @@ public class PlayerController1 : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // นับเฉพาะพื้นจริง ๆ
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
