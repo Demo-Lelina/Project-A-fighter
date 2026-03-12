@@ -28,7 +28,6 @@ public class PlayerActionWave : MonoBehaviour
     private bool canUltimate;
     private bool comboQueued = false;
 
-
     [SerializeField] private AttackHitboxWave Hitbox;
 
     private PlayerControllerWave1 playerController;
@@ -40,8 +39,16 @@ public class PlayerActionWave : MonoBehaviour
     public bool canRotate = true;
     public bool isTransform = false;
 
+    [Header("Ground Check")]
+    public bool hasTouchedGround = false;
+
     [Header("Transform")]
     public float transformDuration = 5f;
+
+    [Header("Transform Cooldown")]
+    public float transformCooldown = 10f;
+    private bool transformOnCooldown = false;
+
     Coroutine transformRoutine;
 
     [Header("Cooldown")]
@@ -74,6 +81,12 @@ public class PlayerActionWave : MonoBehaviour
 
     void Update()
     {
+            // เช็คแตะพื้นครั้งแรก
+        if (playerController != null && playerController.IsGrounded)
+        {
+            hasTouchedGround = true;
+        }
+
         // Ultimate
         if (UltimateKeyPressed() && canUltimate)
         {
@@ -95,12 +108,11 @@ public class PlayerActionWave : MonoBehaviour
         }
 
         // =========================
-        // Transform (ของเดิม)
+        // Transform
         // =========================
 
         if (Keyboard.current.sKey.isPressed &&
-            Keyboard.current.fKey.wasPressedThisFrame &&
-            !isTransform)
+            Keyboard.current.fKey.wasPressedThisFrame && !isTransform && !transformOnCooldown)
         {
             if (comboStep > 0)
                 ResetCombo();
@@ -140,14 +152,6 @@ public class PlayerActionWave : MonoBehaviour
 
     bool HeavyAttackKeyPressed()
     {
-        // if (playerType == PlayerType.Player1)
-        //     return Keyboard.current.sKey.isPressed &&
-        //            Keyboard.current.fKey.wasPressedThisFrame;
-
-        // if (playerType == PlayerType.Player2)
-        //     return Keyboard.current.downArrowKey.isPressed &&
-        //            Keyboard.current.numpad1Key.wasPressedThisFrame;
-
         return false;
     }
 
@@ -180,16 +184,20 @@ public class PlayerActionWave : MonoBehaviour
         Hitbox.ResetDamage();
         Hitbox.isHeavyAttack = false;
 
-        if (comboStep == 1)
+        if (comboStep >= 1)
         {
             Hitbox.damage = characterData.combo1Damage;
 
-            if (isTransform)
+            if (isTransform && !playerController.IsGrounded)
+            {
                 anim.SetTrigger("isTransformAttack");
-            else
+                ResetCombo();
+            }
+            else if (!isTransform && hasTouchedGround)
+            {
                 anim.SetTrigger("isAttack1");
-
-            ShootProjectile();
+                ShootProjectile();
+            }
         }
     }
 
@@ -250,7 +258,10 @@ public class PlayerActionWave : MonoBehaviour
     {
         if (characterData == null || playerController == null) return;
 
+        if (transformOnCooldown) return;
+
         isTransform = true;
+        transformOnCooldown = true;
 
         playerController.jumpForce = 12f;
         playerController.maxJump = int.MaxValue;
@@ -264,6 +275,14 @@ public class PlayerActionWave : MonoBehaviour
             StopCoroutine(transformRoutine);
 
         transformRoutine = StartCoroutine(TransformTimer());
+
+        StartCoroutine(TransformCooldown());
+    }
+
+    IEnumerator TransformCooldown()
+    {
+        yield return new WaitForSeconds(transformCooldown);
+        transformOnCooldown = false;
     }
 
     IEnumerator TransformTimer()
@@ -275,7 +294,7 @@ public class PlayerActionWave : MonoBehaviour
     void EndTransform()
     {
         isTransform = false;
-
+        hasTouchedGround = false;
         playerController.jumpForce = 18f;
         playerController.maxJump = 2;
 
@@ -290,6 +309,7 @@ public class PlayerActionWave : MonoBehaviour
     IEnumerator CanRun()
     {
         yield return new WaitUntil(() => playerController.IsGrounded);
+        yield return new WaitForSeconds(0.7f);
 
         canMove = true;
         canRotate = true;
@@ -338,6 +358,7 @@ public class PlayerActionWave : MonoBehaviour
         canAcceptInput = true;
         isOnCooldown = false;
     }
+
     // ===== Hitbox =====
 
     [Header("Hitbox")]
@@ -354,13 +375,14 @@ public class PlayerActionWave : MonoBehaviour
         if (attackHitbox != null)
             attackHitbox.SetActive(false);
     }
+
     public void ResetState()
     {
         canMove = true;
         canRotate = true;
         canAcceptInput = true;
         canUltimate = false;
-
+        hasTouchedGround = false;
         isTransform = false;
 
         comboStep = 0;

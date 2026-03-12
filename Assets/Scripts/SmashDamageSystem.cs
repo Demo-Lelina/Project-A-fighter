@@ -26,6 +26,7 @@ public class SmashDamageSystem : MonoBehaviour
     private PlayerControllerWave2 controllerWave2;
 
     private PlayerActionWave actionWave;
+    private PlayerActionBell actionBell;
 
     private bool isInvincible = false;
 
@@ -40,6 +41,8 @@ public class SmashDamageSystem : MonoBehaviour
         controllerWave2 = GetComponent<PlayerControllerWave2>();
 
         actionWave = GetComponent<PlayerActionWave>();
+        actionBell = GetComponent<PlayerActionBell>();
+
     }
 
     public void TakeHit(float damage, Vector2 hitDirection, bool heavyAttack)
@@ -120,6 +123,11 @@ public class SmashDamageSystem : MonoBehaviour
             actionWave.canMove = false;
             actionWave.canRotate = false;
         }
+        if (actionBell != null)
+        {
+            actionBell.canMove = false;
+            actionBell.canRotate = false;
+        }
 
         anim.SetBool("isStun", true);
 
@@ -129,6 +137,12 @@ public class SmashDamageSystem : MonoBehaviour
         {
             actionWave.canMove = true;
             actionWave.canRotate = true;
+        }
+
+        if (actionBell != null)
+        {
+            actionBell.canMove = true;
+            actionBell.canRotate = true;
         }
 
         anim.SetBool("isStun", false);
@@ -162,15 +176,40 @@ public class SmashDamageSystem : MonoBehaviour
         if (controllerWave1 != null) controllerWave1.isKnockback = false;
         if (controllerWave2 != null) controllerWave2.isKnockback = false;
     }
-
     void ResetInvincible()
     {
         isInvincible = false;
+    }
+    public void ActivateRespawnInvincible(float duration)
+    {
+        isInvincible = true;
+        Invoke(nameof(ResetInvincible), duration);
     }
 
     public void ResetDamage()
     {
         damagePercent = 0f;
         rageActive = false;
+        isStunned = false;
+        isInvincible = false;
+
+        rb.linearVelocity = Vector2.zero;
+
+        if (anim != null)
+            anim.SetBool("isStun", false);
+
+        if (actionWave != null)
+        {
+            actionWave.canMove = true;
+            actionWave.canRotate = true;
+        }
+
+        if (actionBell != null)
+        {
+            actionBell.canMove = true;
+            actionBell.canRotate = true;
+        }
+
+        StopAllCoroutines();
     }
 }

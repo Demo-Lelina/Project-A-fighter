@@ -104,8 +104,10 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgP1 != null)
+        {
             dmgP1.ResetDamage();
-
+            dmgP1.ActivateRespawnInvincible(2f);
+        }
         // reset controller state
         if (P1 != null)
         {
@@ -134,7 +136,10 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgP2 != null)
+        {
             dmgP2.ResetDamage();
+            dmgP2.ActivateRespawnInvincible(2f);
+        }
 
         if (P2 != null)
         {
@@ -163,7 +168,10 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgPWave1 != null)
+        {
             dmgPWave1.ResetDamage();
+            dmgPWave1.ActivateRespawnInvincible(2f);
+        }
 
         if (PWave1 != null)
         {
@@ -192,7 +200,10 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgPWave2 != null)
+        {
             dmgPWave2.ResetDamage();
+            dmgPWave2.ActivateRespawnInvincible(2f);
+        }
 
         if (PWave2 != null)
         {
