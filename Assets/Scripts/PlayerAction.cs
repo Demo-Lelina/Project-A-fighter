@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
-public class PlayerActionBell : MonoBehaviour
+public class PlayerAction : MonoBehaviour
 {
     public enum PlayerType
     {
@@ -37,7 +37,9 @@ public class PlayerActionBell : MonoBehaviour
     [Header("Cooldown")]
     public float comboCooldown = 1f;
     private bool isOnCooldown = false;
-
+    [Header("Heavy Attack Cooldown")]
+    public float heavyAttackCooldown = 1f;
+    private bool heavyAttackOnCooldown = false;
     void Start()
     {
         canUltimate = false;
@@ -54,7 +56,7 @@ public class PlayerActionBell : MonoBehaviour
         }
 
         // ===== Heavy Attack =====
-        if (HeavyAttackKeyPressed() && !isOnCooldown)
+        if (HeavyAttackKeyPressed() && !isOnCooldown && !heavyAttackOnCooldown)
         {
             HeavyAttack();
             return;
@@ -167,6 +169,9 @@ public class PlayerActionBell : MonoBehaviour
         canMove = false;
         canRotate = false;
 
+        heavyAttackOnCooldown = true;
+        Invoke(nameof(ResetHeavyAttackCooldown), heavyAttackCooldown);
+
         anim.SetTrigger("isHeavyAttack");
     }
 
@@ -194,9 +199,14 @@ public class PlayerActionBell : MonoBehaviour
         }
     }
 
+    void ResetHeavyAttackCooldown()
+    {
+        heavyAttackOnCooldown = false;
+    }
+
     // ===== Reset Combo =====
 
-    void ResetCombo()
+    public void ResetCombo()
     {
         comboStep = 0;
         comboTimer = 0f;
@@ -216,6 +226,20 @@ public class PlayerActionBell : MonoBehaviour
 
         canAcceptInput = true;
         isOnCooldown = false;
+    }
+
+    // ===== Reset State =====
+
+    public void ResetState()
+    {
+        canMove = true;
+        canRotate = true;
+        canAcceptInput = true;
+        canUltimate = false;
+
+        ResetCombo();
+        isOnCooldown = false;
+        heavyAttackOnCooldown = false;
     }
 
     // ===== Hitbox =====

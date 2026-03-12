@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37ec5e35ff230f34da56eb05d4dcfcec, type: 3}
   m_Name: WaveData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  combo1Damage: 5
+  combo1Damage: 3
   combo2Damage: 6
   combo3Damage: 12
-  heavyDamage: 18
-  heavyBreakBlock: 1
+  heavyDamage: 1
+  heavyBreakBlock: 0
+  projectilePrefab: {fileID: 702287425373790871, guid: 7f49b6bd5364715458eee3c9d9cc29be, type: 3}

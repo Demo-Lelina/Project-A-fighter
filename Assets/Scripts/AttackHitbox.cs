@@ -6,7 +6,7 @@ public class AttackHitbox : MonoBehaviour
     public float damage = 5f;
     public bool isHeavyAttack = false;
 
-    public PlayerComboAttack owner;
+    public PlayerActionBell owner;
 
     private HashSet<GameObject> hitTargets = new HashSet<GameObject>();
 

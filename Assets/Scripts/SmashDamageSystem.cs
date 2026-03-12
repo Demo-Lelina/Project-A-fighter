@@ -14,13 +14,18 @@ public class SmashDamageSystem : MonoBehaviour
     public bool rageActive = false;
     public float rageKnockback = 100f;
 
+    [Header("Stun")]
+    public bool isStunned = false;
+
     private Rigidbody2D rb;
     private Animator anim;
 
-    private PlayerControllerBell1 controller1;
-    private PlayerControllerBell2 controller2;
+    private PlayerControllerBell1 controllerBell1;
+    private PlayerControllerBell2 controllerBell2;
     private PlayerControllerWave1 controllerWave1;
     private PlayerControllerWave2 controllerWave2;
+
+    private PlayerActionWave actionWave;
 
     private bool isInvincible = false;
 
@@ -29,10 +34,12 @@ public class SmashDamageSystem : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
 
-        controller1 = GetComponent<PlayerControllerBell1>();
-        controller2 = GetComponent<PlayerControllerBell2>();
+        controllerBell1 = GetComponent<PlayerControllerBell1>();
+        controllerBell2 = GetComponent<PlayerControllerBell2>();
         controllerWave1 = GetComponent<PlayerControllerWave1>();
         controllerWave2 = GetComponent<PlayerControllerWave2>();
+
+        actionWave = GetComponent<PlayerActionWave>();
     }
 
     public void TakeHit(float damage, Vector2 hitDirection, bool heavyAttack)
@@ -40,8 +47,8 @@ public class SmashDamageSystem : MonoBehaviour
         if (isInvincible) return;
 
         bool blocking =
-            (controller1 != null && controller1.isBlocking) ||
-            (controller2 != null && controller2.isBlocking) ||
+            (controllerBell1 != null && controllerBell1.isBlocking) ||
+            (controllerBell2 != null && controllerBell2.isBlocking) ||
             (controllerWave1 != null && controllerWave1.isBlocking) ||
             (controllerWave2 != null && controllerWave2.isBlocking);
 
@@ -80,8 +87,8 @@ public class SmashDamageSystem : MonoBehaviour
             Mathf.Sin(rad) * knockback
         );
 
-        if (controller1 != null) controller1.isKnockback = true;
-        if (controller2 != null) controller2.isKnockback = true;
+        if (controllerBell1 != null) controllerBell1.isKnockback = true;
+        if (controllerBell2 != null) controllerBell2.isKnockback = true;
         if (controllerWave1 != null) controllerWave1.isKnockback = true;
         if (controllerWave2 != null) controllerWave2.isKnockback = true;
 
@@ -94,27 +101,64 @@ public class SmashDamageSystem : MonoBehaviour
         Invoke(nameof(ResetInvincible), 0.1f);
     }
 
+    // =============================
+    // STUN SYSTEM
+    // =============================
+
+    public void ApplyStun(float duration)
+    {
+        if (!isStunned)
+            StartCoroutine(StunRoutine(duration));
+    }
+
+    IEnumerator StunRoutine(float duration)
+    {
+        isStunned = true;
+
+        if (actionWave != null)
+        {
+            actionWave.canMove = false;
+            actionWave.canRotate = false;
+        }
+
+        anim.SetBool("isStun", true);
+
+        yield return new WaitForSeconds(duration);
+
+        if (actionWave != null)
+        {
+            actionWave.canMove = true;
+            actionWave.canRotate = true;
+        }
+
+        anim.SetBool("isStun", false);
+
+        isStunned = false;
+    }
+
+    // =============================
+
     IEnumerator BlockBreak()
     {
-        if (controller1 != null) controller1.blockBroken = true;
-        if (controller2 != null) controller2.blockBroken = true;
+        if (controllerBell1 != null) controllerBell1.blockBroken = true;
+        if (controllerBell2 != null) controllerBell2.blockBroken = true;
         if (controllerWave1 != null) controllerWave1.blockBroken = true;
         if (controllerWave2 != null) controllerWave2.blockBroken = true;
 
-        anim.SetTrigger("isBlockBreak");
+        anim.SetTrigger("isHit");
 
         yield return new WaitForSeconds(2f);
 
-        if (controller1 != null) controller1.blockBroken = false;
-        if (controller2 != null) controller2.blockBroken = false;
+        if (controllerBell1 != null) controllerBell1.blockBroken = false;
+        if (controllerBell2 != null) controllerBell2.blockBroken = false;
         if (controllerWave1 != null) controllerWave1.blockBroken = false;
         if (controllerWave2 != null) controllerWave2.blockBroken = false;
     }
 
     void EndKnockback()
     {
-        if (controller1 != null) controller1.isKnockback = false;
-        if (controller2 != null) controller2.isKnockback = false;
+        if (controllerBell1 != null) controllerBell1.isKnockback = false;
+        if (controllerBell2 != null) controllerBell2.isKnockback = false;
         if (controllerWave1 != null) controllerWave1.isKnockback = false;
         if (controllerWave2 != null) controllerWave2.isKnockback = false;
     }

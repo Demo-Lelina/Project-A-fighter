@@ -106,6 +106,16 @@ public class BoundMap : MonoBehaviour
         if (dmgP1 != null)
             dmgP1.ResetDamage();
 
+        // reset controller state
+        if (P1 != null)
+        {
+            P1.isBlocking = false;
+            P1.isKnockback = false;
+            P1.blockBroken = false;
+            var act = P1.GetComponent<PlayerActionBell>();
+            if (act != null) act.ResetState();
+        }
+
         p1Respawning = false;
     }
 
@@ -125,6 +135,15 @@ public class BoundMap : MonoBehaviour
 
         if (dmgP2 != null)
             dmgP2.ResetDamage();
+
+        if (P2 != null)
+        {
+            P2.isBlocking = false;
+            P2.isKnockback = false;
+            P2.blockBroken = false;
+            var act = P2.GetComponent<PlayerActionWave>();
+            if (act != null) act.ResetState();
+        }
 
         p2Respawning = false;
     }
@@ -146,6 +165,15 @@ public class BoundMap : MonoBehaviour
         if (dmgPWave1 != null)
             dmgPWave1.ResetDamage();
 
+        if (PWave1 != null)
+        {
+            PWave1.isBlocking = false;
+            PWave1.isKnockback = false;
+            PWave1.blockBroken = false;
+            var act = PWave1.GetComponent<PlayerActionWave>();
+            if (act != null) act.ResetState();
+        }
+
         pWave1Respawning = false;
     }
 
@@ -165,6 +193,15 @@ public class BoundMap : MonoBehaviour
 
         if (dmgPWave2 != null)
             dmgPWave2.ResetDamage();
+
+        if (PWave2 != null)
+        {
+            PWave2.isBlocking = false;
+            PWave2.isKnockback = false;
+            PWave2.blockBroken = false;
+            var act = PWave2.GetComponent<PlayerActionBell>();
+            if (act != null) act.ResetState();
+        }
 
         pWave2Respawning = false;
     }
