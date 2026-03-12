@@ -41,12 +41,12 @@ public class PlayerControllerBell1 : MonoBehaviour
 
         if (playerAction.canRotate)
         {
-            if (Keyboard.current.aKey.isPressed)
+            if (Keyboard.current.aKey.isPressed && !HitTake.isStunned)
             {
                 move = -1f;
                 transform.localScale = new Vector3(-Sizep, Sizep, Sizep);
             }
-            else if (Keyboard.current.dKey.isPressed)
+            else if (Keyboard.current.dKey.isPressed && !HitTake.isStunned)
             {
                 move = 1f;
                 transform.localScale = new Vector3(Sizep, Sizep, Sizep);
@@ -56,7 +56,7 @@ public class PlayerControllerBell1 : MonoBehaviour
         if (!playerAction.canMove) move = 0f;
 
         // BLOCK
-        if (Keyboard.current.gKey.isPressed && !blockBroken)
+        if (Keyboard.current.gKey.isPressed && !blockBroken && !HitTake.isStunned)
         {            
             isBlocking = true;
         }
@@ -72,7 +72,7 @@ public class PlayerControllerBell1 : MonoBehaviour
         anim.SetBool("isRunning", move != 0);
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
 
-        if (Keyboard.current.wKey.wasPressedThisFrame && jumpCount < maxJump && !isBlocking)
+        if (Keyboard.current.wKey.wasPressedThisFrame && jumpCount < maxJump && !isBlocking && !HitTake.isStunned)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             jumpCount++;

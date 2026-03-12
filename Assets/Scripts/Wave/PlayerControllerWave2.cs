@@ -22,8 +22,9 @@ public class PlayerControllerWave2 : MonoBehaviour
     private PlayerActionWave playerAction;
 
     private bool isGrounded = false;
+    public bool IsGrounded => isGrounded;
 
-    [HideInInspector] public bool isBlocking = false;  // ⭐ เพิ่ม
+    [HideInInspector] public bool isBlocking = false;
     [HideInInspector] public bool isKnockback = false;
     [HideInInspector] public bool blockBroken = false;
 
@@ -41,12 +42,12 @@ public class PlayerControllerWave2 : MonoBehaviour
 
         if (playerAction.canRotate)
         {
-            if (Keyboard.current.leftArrowKey.isPressed)
+            if (Keyboard.current.leftArrowKey.isPressed && !HitTake.isStunned)
             {
                 move = -1f;
                 transform.localScale = new Vector3(-Sizep, Sizep, Sizep);
             }
-            else if (Keyboard.current.rightArrowKey.isPressed)
+            else if (Keyboard.current.rightArrowKey.isPressed && !HitTake.isStunned)
             {
                 move = 1f;
                 transform.localScale = new Vector3(Sizep, Sizep, Sizep);
@@ -56,7 +57,7 @@ public class PlayerControllerWave2 : MonoBehaviour
         if (!playerAction.canMove) move = 0f;
 
         // BLOCK
-        if (Keyboard.current.numpad2Key.isPressed && !blockBroken)
+        if (Keyboard.current.numpad2Key.isPressed && !blockBroken && !HitTake.isStunned)
         {            
             isBlocking = true;
         }
@@ -66,13 +67,15 @@ public class PlayerControllerWave2 : MonoBehaviour
         }
 
         anim.SetBool("isBlock", isBlocking);
+
         if (isBlocking)
-        move = 0f;
+            move = 0f;
 
         anim.SetBool("isRunning", move != 0);
+
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
 
-        if (Keyboard.current.upArrowKey.wasPressedThisFrame && jumpCount < maxJump && !isBlocking)
+        if (Keyboard.current.upArrowKey.wasPressedThisFrame && jumpCount < maxJump && !isBlocking && !HitTake.isStunned)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             jumpCount++;
@@ -100,3 +103,4 @@ public class PlayerControllerWave2 : MonoBehaviour
         }
     }
 }
+

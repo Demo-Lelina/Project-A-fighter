@@ -15,6 +15,10 @@ public class SupCam : MonoBehaviour
     public float AngleMax = 11f;
     public float AngleMin = 3f;
 
+    float shakeDuration = 0f;
+    float shakeStrength = 0.3f;
+    float zoomKick = 0f;
+
     private float CameraEulerX;
     private Vector3 CameraPosition;
 
@@ -24,28 +28,45 @@ public class SupCam : MonoBehaviour
 
     }
 
+    public void CameraZoomKick(float amount)
+    {
+        zoomKick = amount;
+    }
     
-    private void LateUpdate()
+    void LateUpdate()
     {
         CalculateCameraLocaltions();
         MoveCamera();
+
+        if (shakeDuration > 0)
+        {
+            transform.position += (Vector3)Random.insideUnitCircle * shakeStrength;
+            shakeDuration -= Time.unscaledDeltaTime;
+        }
     }
+
+    public void CameraShake(float duration, float strength)
+    {
+        shakeDuration = duration;
+        shakeStrength = strength;
+    }
+
     private void MoveCamera()
     {
         Vector3 position =gameObject.transform.position;
         if (position != CameraPosition)
         {
             Vector3 targetPosition = Vector3.zero;
-            targetPosition.x = Mathf.MoveTowards(position.x, CameraPosition.x, PositionUpdateSpeed * Time.deltaTime);
-            targetPosition.y = Mathf.MoveTowards(position.y, CameraPosition.y, PositionUpdateSpeed * Time.deltaTime);
-            targetPosition.z = Mathf.MoveTowards(position.z, CameraPosition.z, DepthUpdateSpeed * Time.deltaTime);
+            targetPosition.x = Mathf.MoveTowards(position.x, CameraPosition.x, PositionUpdateSpeed * Time.unscaledDeltaTime);
+            targetPosition.y = Mathf.MoveTowards(position.y, CameraPosition.y, PositionUpdateSpeed * Time.unscaledDeltaTime);
+            targetPosition.z = Mathf.MoveTowards(position.z, CameraPosition.z, DepthUpdateSpeed * Time.unscaledDeltaTime);
             gameObject.transform.position = targetPosition;
         }
         Vector3 localEulerAngles = gameObject.transform.localEulerAngles;
         if (localEulerAngles.x != CameraEulerX)
         {
             Vector3 targetEulerAngle = new Vector3(CameraEulerX, localEulerAngles.y, localEulerAngles.z);
-            gameObject.transform.localEulerAngles = Vector3.MoveTowards(localEulerAngles, targetEulerAngle, AngleUpdateSpeed * Time.deltaTime);
+            gameObject.transform.localEulerAngles = Vector3.MoveTowards(localEulerAngles, targetEulerAngle, AngleUpdateSpeed * Time.unscaledDeltaTime);
         }
     }
     private void CalculateCameraLocaltions()
@@ -72,8 +93,11 @@ public class SupCam : MonoBehaviour
         float extents = (playerBounds.extents.x + playerBounds.extents.y);
         float lerpPercent = Mathf.InverseLerp(0, (FocusLevel.HalfXBounds + FocusLevel.HalfYBounds) / 2, extents);
 
-        float depth = Mathf.Lerp(DepthMax, DepthMin, lerpPercent);
+        float depth = Mathf.Lerp(DepthMax, DepthMin, lerpPercent) + zoomKick;
         float angle = Mathf.Lerp(AngleMax, AngleMin, lerpPercent);
+
+        // ค่อย ๆ คืนค่า zoom
+        zoomKick = Mathf.Lerp(zoomKick, 0f, 8f * Time.unscaledDeltaTime);
 
         CameraEulerX = angle;
         CameraPosition = new Vector3(averageCenter.x, averageCenter.y, depth);

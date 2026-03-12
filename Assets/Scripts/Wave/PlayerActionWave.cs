@@ -111,8 +111,7 @@ public class PlayerActionWave : MonoBehaviour
         // Transform
         // =========================
 
-        if (Keyboard.current.sKey.isPressed &&
-            Keyboard.current.fKey.wasPressedThisFrame && !isTransform && !transformOnCooldown)
+        if (TransformAttackKeyPressed() && !isOnCooldown && !transformOnCooldown && !isTransform) 
         {
             if (comboStep > 0)
                 ResetCombo();
@@ -121,6 +120,19 @@ public class PlayerActionWave : MonoBehaviour
             return;
         }
 
+        
+        bool TransformAttackKeyPressed()
+    {
+        if (playerType == PlayerType.Player1)
+            return Keyboard.current.sKey.isPressed &&
+            Keyboard.current.fKey.wasPressedThisFrame;
+
+        if (playerType == PlayerType.Player2)
+            return Keyboard.current.downArrowKey.isPressed &&
+            Keyboard.current.numpad1Key.wasPressedThisFrame;
+
+        return false;
+    }
         // Attack
         if (AttackKeyPressed() && !isOnCooldown)
         {
@@ -177,6 +189,9 @@ public class PlayerActionWave : MonoBehaviour
     {
         if (characterData == null) return;
 
+        if (playerController != null && playerController.isBlocking)
+            return;
+
         canAcceptInput = false;
         comboTimer = 0f;
         comboStep++;
@@ -184,16 +199,15 @@ public class PlayerActionWave : MonoBehaviour
         Hitbox.ResetDamage();
         Hitbox.isHeavyAttack = false;
 
-        if (comboStep >= 1)
+        if (comboStep == 1)
         {
             Hitbox.damage = characterData.combo1Damage;
 
-            if (isTransform && !playerController.IsGrounded)
+            if (isTransform)
             {
                 anim.SetTrigger("isTransformAttack");
-                ResetCombo();
             }
-            else if (!isTransform && hasTouchedGround)
+            else
             {
                 anim.SetTrigger("isAttack1");
                 ShootProjectile();
