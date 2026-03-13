@@ -13,7 +13,7 @@ public class SmashDamageSystem : MonoBehaviour
 
     public bool rageActive = false;
     public float rageKnockback = 100f;
-    
+
     [Header("Stun")]
     public bool isStunned = false;
 
@@ -29,12 +29,11 @@ public class SmashDamageSystem : MonoBehaviour
     private PlayerControllerWave2 controllerWave2;
 
     private PlayerActionWave actionWave;
-    private PlayerActionBell actionBell;
 
     private bool isInvincible = false;
+    // ตัวแปรสำหรับจัดการเสียง
+    private Audio_MainGame audioManager;
 
-    Vector3 originalScale;
-    bool stretchActive = false;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -46,10 +45,8 @@ public class SmashDamageSystem : MonoBehaviour
         controllerWave2 = GetComponent<PlayerControllerWave2>();
 
         actionWave = GetComponent<PlayerActionWave>();
-        actionBell = GetComponent<PlayerActionBell>();
-
-        originalScale = transform.localScale;
-
+        // หา Audio_MainGame ในฉากเพื่อใช้เล่นเสียงต่างๆ
+        audioManager = FindObjectOfType<Audio_MainGame>();
     }
 
     public void TakeHit(float damage, Vector2 hitDirection, bool heavyAttack)
@@ -68,8 +65,6 @@ public class SmashDamageSystem : MonoBehaviour
         if (blocking && heavyAttack)
             StartCoroutine(BlockBreak());
 
-
-        anim.SetTrigger("isHit");
         damagePercent += damage;
 
         if (damagePercent >= 100)
@@ -108,6 +103,11 @@ public class SmashDamageSystem : MonoBehaviour
             else
                 HitStop(0.05f);
         }
+        }
+
+        anim.SetTrigger("isHit");
+        // เล่นเสียงโดนตี
+        audioManager.HitSound();
 
         float direction = hitDirection.x >= 0 ? 1f : -1f;
         float rad = launchAngle * Mathf.Deg2Rad;
@@ -146,40 +146,20 @@ public class SmashDamageSystem : MonoBehaviour
     // STUN SYSTEM
     // =============================
 
-   public void ApplyStun(float duration)
+    public void ApplyStun(float duration)
     {
-        bool blocking =
-            (controllerBell1 != null && controllerBell1.isBlocking) ||
-            (controllerBell2 != null && controllerBell2.isBlocking) ||
-            (controllerWave1 != null && controllerWave1.isBlocking) ||
-            (controllerWave2 != null && controllerWave2.isBlocking);
-
-        if (blocking) return;
-
         if (!isStunned)
             StartCoroutine(StunRoutine(duration));
     }
 
-        IEnumerator StunRoutine(float duration)
+    IEnumerator StunRoutine(float duration)
     {
         isStunned = true;
-
-        // ปิด Block ทันที
-        if (controllerBell1 != null) controllerBell1.isBlocking = false;
-        if (controllerBell2 != null) controllerBell2.isBlocking = false;
-        if (controllerWave1 != null) controllerWave1.isBlocking = false;
-        if (controllerWave2 != null) controllerWave2.isBlocking = false;
 
         if (actionWave != null)
         {
             actionWave.canMove = false;
             actionWave.canRotate = false;
-        }
-
-        if (actionBell != null)
-        {
-            actionBell.canMove = false;
-            actionBell.canRotate = false;
         }
 
         anim.SetBool("isStun", true);
@@ -190,12 +170,6 @@ public class SmashDamageSystem : MonoBehaviour
         {
             actionWave.canMove = true;
             actionWave.canRotate = true;
-        }
-
-        if (actionBell != null)
-        {
-            actionBell.canMove = true;
-            actionBell.canRotate = true;
         }
 
         anim.SetBool("isStun", false);
@@ -214,9 +188,7 @@ public class SmashDamageSystem : MonoBehaviour
 
         anim.SetTrigger("isHit");
 
-
-
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(2f);
 
         if (controllerBell1 != null) controllerBell1.blockBroken = false;
         if (controllerBell2 != null) controllerBell2.blockBroken = false;
@@ -231,14 +203,10 @@ public class SmashDamageSystem : MonoBehaviour
         if (controllerWave1 != null) controllerWave1.isKnockback = false;
         if (controllerWave2 != null) controllerWave2.isKnockback = false;
     }
+
     void ResetInvincible()
     {
         isInvincible = false;
-    }
-    public void ActivateRespawnInvincible(float duration)
-    {
-        isInvincible = true;
-        Invoke(nameof(ResetInvincible), duration);
     }
 
     public void ResetDamage()
@@ -270,74 +238,4 @@ public class SmashDamageSystem : MonoBehaviour
 
         StopAllCoroutines();
     }
-    bool hitStopActive;
-
-    public void HitStop(float duration)
-    {
-        if (hitStopActive) return;
-        StartCoroutine(HitStopRoutine(duration));
-    }
-
-    IEnumerator HitStopRoutine(float duration)
-    {
-        hitStopActive = true;
-
-        Time.timeScale = 0f;
-
-        yield return new WaitForSecondsRealtime(duration);
-
-        Time.timeScale = 1f;
-
-        hitStopActive = false;
-    }
-    IEnumerator SquashStretch(float amount, float duration)
-{
-    stretchActive = true;
-
-    Vector3 squash = new Vector3(
-        originalScale.x + amount,
-        originalScale.y - amount,
-        originalScale.z
-    );
-
-    Vector3 stretch = new Vector3(
-        originalScale.x - amount,
-        originalScale.y + amount,
-        originalScale.z
-    );
-
-    float t = 0;
-
-    // squash
-    while (t < duration)
-    {
-        transform.localScale = Vector3.Lerp(originalScale, squash, t / duration);
-        t += Time.unscaledDeltaTime;
-        yield return null;
-    }
-
-    t = 0;
-
-    // stretch
-    while (t < duration)
-    {
-        transform.localScale = Vector3.Lerp(squash, stretch, t / duration);
-        t += Time.unscaledDeltaTime;
-        yield return null;
-    }
-
-    t = 0;
-
-    // กลับสู่ปกติ
-    while (t < duration)
-    {
-        transform.localScale = Vector3.Lerp(stretch, originalScale, t / duration);
-        t += Time.unscaledDeltaTime;
-        yield return null;
-    }
-
-    transform.localScale = originalScale;
-
-    stretchActive = false;
-}
 }
