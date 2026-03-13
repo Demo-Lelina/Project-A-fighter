@@ -7,6 +7,10 @@ public class PlayerControllerBell1 : MonoBehaviour
     public float moveSpeed = 8f;
     public float Sizep = 2.5f;
 
+    [Header("Effects")]
+    public ParticleSystem Dust;
+    ParticleSystem.EmissionModule dustEmission;
+
     [Header("Jump")]
     public float jumpForce = 18f;
     public int maxJump = 2;
@@ -31,10 +35,27 @@ public class PlayerControllerBell1 : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         playerAction = GetComponent<PlayerActionBell>();
+        if (Dust != null)
+        {
+            dustEmission = Dust.emission;
+            dustEmission.enabled = false;
+        }
     }
 
     void LateUpdate()
     {
+        if (Dust != null)
+        {
+            if (isGrounded && Mathf.Abs(rb.linearVelocity.x) > 0.1f)
+            {
+                dustEmission.enabled = true;
+            }
+            else
+            {
+                dustEmission.enabled = false;
+            }
+        }
+
         if (isKnockback) return;
 
         float move = 0f;

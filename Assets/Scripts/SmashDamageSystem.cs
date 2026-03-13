@@ -17,6 +17,9 @@ public class SmashDamageSystem : MonoBehaviour
     [Header("Stun")]
     public bool isStunned = false;
 
+    [Header("Effects")]
+    public GameObject Sayonara;
+
     private Rigidbody2D rb;
     private Animator anim;
 
@@ -73,7 +76,8 @@ public class SmashDamageSystem : MonoBehaviour
         {
             damagePercent = 100;
             rageActive = true;
-
+            if (Sayonara != null)
+            Sayonara.SetActive(true);
             HitStop(0.5f);
             SupCam cam = FindFirstObjectByType<SupCam>();
             if (cam != null)
@@ -244,6 +248,9 @@ public class SmashDamageSystem : MonoBehaviour
         isStunned = false;
         isInvincible = false;
 
+        if (Sayonara != null)
+        Sayonara.SetActive(false);
+        
         rb.linearVelocity = Vector2.zero;
 
         if (anim != null)
