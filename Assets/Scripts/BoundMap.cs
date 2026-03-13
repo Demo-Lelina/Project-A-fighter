@@ -26,9 +26,13 @@ public class BoundMap : MonoBehaviour
     bool p2Respawning = false;
     bool pWave1Respawning = false;
     bool pWave2Respawning = false;
+    // ตัวแปรสำหรับจัดการเสียง
+    private Audio_MainGame audioManager;
 
     void Start()
     {
+        audioManager = FindObjectOfType<Audio_MainGame>();
+
         if (P1 == null)
             P1 = FindFirstObjectByType<PlayerControllerBell1>();
 
@@ -70,21 +74,25 @@ public class BoundMap : MonoBehaviour
     {
         if (P1 != null && !p1Respawning && P1.transform.position.y <= deathY)
         {
+            audioManager.FallSound();
             StartCoroutine(RespawnP1());
         }
 
         if (P2 != null && !p2Respawning && P2.transform.position.y <= deathY)
         {
+            audioManager.FallSound();
             StartCoroutine(RespawnP2());
         }
 
         if (PWave1 != null && !pWave1Respawning && PWave1.transform.position.y <= deathY)
         {
+            audioManager.FallSound();
             StartCoroutine(RespawnPWave1());
         }
 
         if (PWave2 != null && !pWave2Respawning && PWave2.transform.position.y <= deathY)
         {
+            audioManager.FallSound();
             StartCoroutine(RespawnPWave2());
         }
     }
@@ -104,10 +112,8 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgP1 != null)
-        {
             dmgP1.ResetDamage();
-            dmgP1.ActivateRespawnInvincible(2f);
-        }
+
         // reset controller state
         if (P1 != null)
         {
@@ -136,10 +142,7 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgP2 != null)
-        {
             dmgP2.ResetDamage();
-            dmgP2.ActivateRespawnInvincible(2f);
-        }
 
         if (P2 != null)
         {
@@ -168,10 +171,7 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgPWave1 != null)
-        {
             dmgPWave1.ResetDamage();
-            dmgPWave1.ActivateRespawnInvincible(2f);
-        }
 
         if (PWave1 != null)
         {
@@ -200,10 +200,7 @@ public class BoundMap : MonoBehaviour
         );
 
         if (dmgPWave2 != null)
-        {
             dmgPWave2.ResetDamage();
-            dmgPWave2.ActivateRespawnInvincible(2f);
-        }
 
         if (PWave2 != null)
         {

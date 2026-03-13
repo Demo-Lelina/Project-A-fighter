@@ -13,15 +13,20 @@ public class AttackHitboxBell : MonoBehaviour
 
     public float CurrentDamage { get; private set; }
 
+    
+
+
     void Awake()
     {
         CurrentDamage = damage;
+        
     }
 
     private void OnEnable()
     {
         hitTargets.Clear();
         CurrentDamage = damage;
+
     }
 
     public void ResetDamage()

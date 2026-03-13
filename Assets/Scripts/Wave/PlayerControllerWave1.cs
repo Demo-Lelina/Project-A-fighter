@@ -23,6 +23,8 @@ public class PlayerControllerWave1 : MonoBehaviour
 
     private bool isGrounded = false;
     public bool IsGrounded => isGrounded;
+    // ตัวแปรสำหรับจัดการเสียง
+    private Audio_MainGame audioManager;
 
     [HideInInspector] public bool isBlocking = false;
     [HideInInspector] public bool isKnockback = false;
@@ -32,6 +34,9 @@ public class PlayerControllerWave1 : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         playerAction = GetComponent<PlayerActionWave>();
+
+        // หา Audio_MainGame ในฉากเพื่อใช้เล่นเสียงต่างๆ
+        audioManager = FindObjectOfType<Audio_MainGame>();
     }
 
     void LateUpdate()
@@ -42,12 +47,12 @@ public class PlayerControllerWave1 : MonoBehaviour
 
         if (playerAction.canRotate)
         {
-            if (Keyboard.current.aKey.isPressed && !HitTake.isStunned)
+            if (Keyboard.current.aKey.isPressed)
             {
                 move = -1f;
                 transform.localScale = new Vector3(-Sizep, Sizep, Sizep);
             }
-            else if (Keyboard.current.dKey.isPressed && !HitTake.isStunned)
+            else if (Keyboard.current.dKey.isPressed)
             {
                 move = 1f;
                 transform.localScale = new Vector3(Sizep, Sizep, Sizep);
@@ -57,7 +62,7 @@ public class PlayerControllerWave1 : MonoBehaviour
         if (!playerAction.canMove) move = 0f;
 
         // BLOCK
-        if (Keyboard.current.gKey.isPressed && !blockBroken && !HitTake.isStunned)
+        if (Keyboard.current.gKey.isPressed && !blockBroken)
         {            
             isBlocking = true;
         }
@@ -75,11 +80,13 @@ public class PlayerControllerWave1 : MonoBehaviour
 
         rb.linearVelocity = new Vector2(move * moveSpeed, rb.linearVelocity.y);
 
-        if (Keyboard.current.wKey.wasPressedThisFrame && jumpCount < maxJump && !isBlocking && !HitTake.isStunned)
+        if (Keyboard.current.wKey.wasPressedThisFrame && jumpCount < maxJump && !isBlocking)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             jumpCount++;
             isGrounded = false;
+            // เสียงกระโดด
+            audioManager.JumpSound();
         }
 
         anim.SetBool("isFall", !isGrounded && rb.linearVelocity.y < fallThreshold);

@@ -5,8 +5,12 @@ public class AttackHitboxWave : MonoBehaviour
 {
     public float damage = 5f;
     public bool isHeavyAttack = false;
-    public float stunDuration = 5f;
+    public float stunDuration = 0.5f;
     public PlayerActionWave owner;
+
+    [Header("Stun")]
+    public bool causeStun = false;
+
 
     private HashSet<GameObject> hitTargets = new HashSet<GameObject>();
 
@@ -49,6 +53,12 @@ public class AttackHitboxWave : MonoBehaviour
 
             target.TakeHit(CurrentDamage, dir, isHeavyAttack);
             target.ApplyStun(stunDuration);
+
+            // ===== STUN =====
+            if (causeStun)
+            {
+                target.ApplyStun(stunDuration);
+            }
         }
     }
 }
